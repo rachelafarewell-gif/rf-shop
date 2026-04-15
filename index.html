@@ -3,36 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rachel Farewell — Resume</title>
+  <title>Shop — Rachel Farewell</title>
+  <link rel="icon" href="shop-icon.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #c8c8cc;
-      display: flex; flex-direction: column; align-items: center;
-      padding: 28px 16px 56px;
+      background: #EFF2F8;
+      display: flex; flex-direction: column; align-items: stretch;
+      padding: 0;
       color: #111;
     }
 
     .print-bar {
-      display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
-      background: #fff; border-radius: 12px; padding: 10px 18px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
-    }
-    .print-bar span { font-size: 13px; color: #666; }
-    .print-btn {
-      background: #5b3eff; color: #fff; border: none; border-radius: 20px;
-      padding: 8px 20px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: none;
     }
 
-    /* ── Letter page ── */
     .page {
-      width: 8.5in; height: 11in;
-      background: #F5F5F5;
-      box-shadow: 0 8px 48px rgba(0,0,0,0.28);
-      border-radius: 8px;
-      overflow: hidden;
+      width: 100%;
+      min-width: 100%;
+      min-height: 100vh;
+      background: #fff;
+      box-shadow: none;
+      border-radius: 0;
+      overflow: visible;
       display: flex; flex-direction: column;
     }
 
@@ -47,7 +43,7 @@
     /* ════════════════════════════════
        MAC BROWSER CHROME
     ════════════════════════════════ */
-    .browser-chrome { flex-shrink: 0; }
+    .browser-chrome { display: none; }
 
     .chrome-titlebar {
       height: 32px;
@@ -80,7 +76,7 @@
       background: #E2E2E2;
       border-bottom: 1px solid #BEBEBE;
       display: flex; align-items: center;
-      padding: 0 10px; gap: 7px;
+      padding: 0 14px; gap: 10px;
     }
     .nav-btn {
       width: 24px; height: 24px; border-radius: 50%;
@@ -104,128 +100,231 @@
     /* ════════════════════════════════
        BROWSER BODY
     ════════════════════════════════ */
-    .browser-body { flex: 1; display: flex; overflow: hidden; background: #F5F5F5; }
+    .browser-body { flex: 1; display: flex; min-height: 100vh; overflow: hidden; background: #f7f8fb; min-width: 0; align-items: stretch; }
 
     /* ── Sidebar ── */
     .sidebar {
-      width: 52px; flex-shrink: 0;
+      width: 72px; flex-shrink: 0;
       background: #fff;
       display: flex; flex-direction: column; align-items: center;
-      padding: 10px 0 10px;
+      padding: 10px 0 8px;
+      border-right: 1px solid rgba(17, 24, 39, 0.06);
+      position: sticky;
+      top: 0;
+      align-self: stretch;
+      min-height: 100vh;
+      height: 100%;
+      z-index: 5;
     }
     /* Shop logo — top */
     .sidebar-shop-logo {
-      width: 28px; height: 28px; border-radius: 8px; overflow: hidden;
-      flex-shrink: 0; margin-bottom: 8px;
-    }
-    .sidebar-shop-logo img { width: 100%; height: 100%; object-fit: contain; }
-    /* Store avatar pill */
-    .sidebar-store-pill {
-      display: flex; align-items: center; gap: 3px;
-      background: #fff; border: 1px solid #e8e8e8; border-radius: 20px;
-      padding: 2px 6px 2px 2px;
-      flex-shrink: 0; margin-bottom: 4px;
-    }
-    .sidebar-store-pill img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
-    .sidebar-store-pill svg { width: 10px; height: 10px; stroke: #999; stroke-width: 2; fill: none; flex-shrink: 0; }
-    /* Nav icons group */
-    .sidebar-icons { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; justify-content: center; }
-    .sidebar-icon {
-      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; color: #b0b0b0;
-      position: relative;
-    }
-    .sidebar-icon.active { background: #5b3eff; color: #fff; }
-    .sidebar-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .sidebar-badge {
-      position: absolute; top: 1px; right: 1px;
-      min-width: 14px; height: 14px; border-radius: 7px;
-      background: #5b3eff; color: #fff;
-      font-size: 7px; font-weight: 800;
+      width: auto; height: auto; overflow: visible;
+      flex-shrink: 0; margin-bottom: 18px;
       display: flex; align-items: center; justify-content: center;
-      border: 1.5px solid #fff; padding: 0 2px;
+      background: transparent; border: none;
     }
-    .sidebar-icon.active .sidebar-badge { background: #fff; color: #5b3eff; }
-    /* Bottom avatar */
-    .sidebar-avatar { width: 24px; height: 24px; border-radius: 50%; overflow: hidden; background: #ddd; flex-shrink: 0; margin-top: 4px; }
+    .sidebar-shop-logo img { width: 28px; height: 28px; object-fit: contain; }
+    /* Nav icons group */
+    .sidebar-icons { display: flex; flex-direction: column; align-items: center; gap: 14px; flex: 1; justify-content: center; padding: 14px 0; }
+    .sidebar-icon {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; color: #6b7280;
+      position: relative;
+      background: transparent;
+      border: none;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .sidebar-icon:hover { transform: translateY(-1px); background: rgba(248,250,252,0.9); color: #111; }
+    .sidebar-icon.active {
+      width: 58px; height: 58px;
+      color: #111;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    .sidebar-icon.active:hover {
+      background: transparent;
+    }
+    .sidebar-icon.active img {
+      width: 84%;
+      height: 84%;
+      object-fit: contain;
+      display: block;
+    }
+    .sidebar-icon svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+    .sidebar-badge {
+      position: absolute; top: 6px; right: 6px;
+      min-width: 16px; height: 16px; border-radius: 8px;
+      background: #fff; color: #5b3eff;
+      font-size: 8px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid #5b3eff; padding: 0 3px;
+    }
+    .sidebar-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #ddd; flex-shrink: 0; margin-top: auto; margin-bottom: 18px; border: 1px solid rgba(15,23,42,0.08); }
     .sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     /* ── Main ── */
     .main {
-      flex: 1; display: flex; flex-direction: column; overflow: hidden;
-      position: relative;
+      flex: 1; display: flex; flex-direction: column; overflow-y: auto;
+      position: relative; width: 100%; min-height: 100vh;
+      margin-left: 0;
+      padding-right: 20px;
+      padding-bottom: 160px;
     }
     /* Full-page background image that bleeds through entire content area */
     .main-bg {
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 75%; /* image covers top 75% of page, fades to nothing */
-      z-index: 0; pointer-events: none;
+      display: block;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
     }
     .main-bg img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.94);
     }
     .main-bg-fade {
-      position: absolute; inset: 0;
+      position: absolute;
+      inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(245,245,245,0.0) 0%,
-        rgba(245,245,245,0.0) 20%,
-        rgba(245,245,245,0.5) 55%,
-        rgba(245,245,245,0.88) 75%,
-        rgba(245,245,245,1.0) 100%
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.16) 20%,
+        rgba(255,255,255,0.55) 45%,
+        rgba(255,255,255,0.82) 68%,
+        rgba(255,255,255,1) 100%
       );
     }
     /* Everything inside .main sits above the bg */
     .main > *:not(.main-bg) { position: relative; z-index: 1; }
 
-    /* ── Hero (now just the overlay UI, no image) ── */
-    .hero { position: relative; height: 155px; flex-shrink: 0; background: transparent; }
-    .hero-bg { display: none; }
-    .hero-overlay { display: none; }
+    /* ── Hero (store header) ── */
+    .hero { position: relative; padding: 30px 24px 28px; flex-shrink: 0; background: transparent; display: flex; flex-direction: column; align-items: center; }
+    .hero-bg, .hero-overlay { display: none; }
     .hero-nav {
-      position: absolute; top: 0; left: 0; right: 0;
-      display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      width: 100%; max-width: 1240px;
+      margin-bottom: 18px;
     }
-    .hero-nav-avatar { width: 24px; height: 24px; border-radius: 50%; overflow: hidden; background: rgba(255,255,255,0.3); }
-    .hero-nav-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 999px;
+      padding: 8px 12px;
+      border: 1px solid rgba(15,23,42,0.08);
+      box-shadow: 0 12px 30px rgba(15,23,42,0.08);
+    }
+    .hero-nav-avatar {
+      width: 36px; height: 36px; border-radius: 50%; overflow: hidden;
+      background: #fff; border: 1px solid rgba(15,23,42,0.08);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .hero-nav-avatar img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
+    }
+    .hero-nav-menu {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.95); border: 1px solid rgba(15,23,42,0.08);
+      box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+    }
+    .hero-nav-menu svg { width: 18px; height: 18px; stroke: #111; stroke-width: 2; }
     .follow-btn {
-      background: #fff; color: #111; border: none; border-radius: 20px;
-      padding: 4px 13px; font-size: 10.5px; font-weight: 700; cursor: default;
-      box-shadow: 0 1px 6px rgba(0,0,0,0.18);
+      background: #111; color: #fff; border: none; border-radius: 999px;
+      padding: 10px 20px; font-size: 12px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 12px 28px rgba(15,23,42,0.16);
     }
-    .hero-content { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; }
-    .hero-name { font-size: 34px; font-weight: 800; color: #fff; letter-spacing: -1px; line-height: 1; text-shadow: 0 2px 12px rgba(0,0,0,0.55); }
+    .hero-content { position: static; text-align: center; max-width: 720px; width: 100%; margin: 0 auto; }
+    .hero-name { font-size: 44px; font-weight: 800; color: #111; letter-spacing: -0.8px; line-height: 1.05; }
+    .hero-description { margin-top: 14px; font-size: 16px; line-height: 1.7; color: #334155; max-width: 640px; }
     .hero-sub {
-      display: inline-flex; align-items: center; gap: 5px; margin-top: 5px;
-      background: rgba(0,0,0,0.2); backdrop-filter: blur(6px);
-      border-radius: 20px; padding: 3px 10px; color: rgba(255,255,255,0.95); font-size: 9px;
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 18px;
+      background: transparent;
+      border: none; padding: 0;
+      color: #111; font-size: 14px; font-weight: 700;
+      box-shadow: none;
     }
-    .hero-stars { color: #FFD700; font-size: 8px; }
+    .hero-sub span { color: #111; }
+    .hero-rating { font-size: 14px; font-weight: 800; }
+    .hero-sub-star { color: #111; font-size: 14px; line-height: 1; }
+    .hero-star-img {
+      width: 18px; height: 18px; object-fit: contain;
+      display: inline-block;
+    }
+    .hero-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px;
+      text-decoration: none;
+      margin-left: 6px;
+    }
+    .hero-link svg { width: 18px; height: 18px; display: block; }
+    .hero-stars { color: #f59e0b; font-size: 10px; }
+    .hero-skill-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-top: 18px;
+    }
+    .hero-skill-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 16px; border-radius: 999px;
+      background: rgba(255,255,255,0.24); color: #111;
+      font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: none;
+      min-width: 190px;
+      white-space: normal;
+      text-align: center;
+    }
+    .collection-row {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center;
+      margin-top: 22px; padding-bottom: 4px;
+    }
+    .collection-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border-radius: 999px;
+      background: rgba(255,255,255,0.24); color: #111; font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.35); cursor: pointer;
+      box-shadow: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .collection-pill:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(15,23,42,0.08); }
+    .collection-pill img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+    .collection-pill:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(15,23,42,0.08); }
+    .collection-pill img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+    .hero-stars { color: #ffd700; font-size: 10px; }
 
     /* ── Tabs ── */
     .tabs {
-      display: flex; align-items: center; gap: 5px;
-      padding: 6px 10px; background: #fff; border-bottom: 1px solid #eee; flex-shrink: 0;
+      display: flex; align-items: center; gap: 12px;
+      padding: 18px 24px; background: transparent; border-bottom: none; flex-shrink: 0;
+      margin-bottom: 8px;
     }
     .tab {
-      display: flex; align-items: center; gap: 4px; padding: 4px 10px;
-      border-radius: 20px; font-size: 9px; font-weight: 500;
-      border: 1px solid #e0e0e0; background: #fff; color: #555; white-space: nowrap;
+      display: flex; align-items: center; gap: 8px; padding: 10px 18px;
+      border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid rgba(15,23,42,0.1); background: rgba(255,255,255,0.96); color: #475569; white-space: nowrap; cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
+    .tab:hover { transform: translateY(-1px); }
     .tab.active { background: #111; color: #fff; border-color: #111; }
     .tab-icon { font-size: 11px; line-height: 1; flex-shrink: 0; }
 
     /* ── Content area ── */
-    .content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+    .content { flex: 1; overflow: visible; display: flex; flex-direction: column; min-height: 0; width: 100%; max-width: 1240px; margin: 0 auto; }
 
     /* ── For You section ── */
-    .section { background: rgba(255,255,255,0.82); border-radius: 10px; margin: 6px 8px 0; flex-shrink: 0; padding: 8px 10px 9px; backdrop-filter: blur(6px); }
-    .section-title { font-size: 10.5px; font-weight: 700; margin-bottom: 7px; color: #222; }
+    .section { background: rgba(255,255,255,0.98); border-radius: 20px; margin: 14px 18px 0; flex-shrink: 0; padding: 18px 20px; backdrop-filter: blur(6px); }
+    .section-title { font-size: 12px; font-weight: 700; margin-bottom: 14px; color: #111; letter-spacing: 0.08em; text-transform: uppercase; }
 
-    .highlight-row { display: flex; gap: 6px; }
-    .highlight-card { flex: 1; border-radius: 8px; overflow: hidden; border: 1px solid #eee; min-width: 0; }
+    .highlight-row { display: flex; gap: 12px; }
+    .highlight-card { flex: 1; border-radius: 10px; overflow: hidden; border: 1px solid #eee; min-width: 0; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .highlight-card:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(15,23,42,0.12); }
     .highlight-img {
-      width: 100%; height: 52px;
+      width: 100%; height: 72px;
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
     }
@@ -235,105 +334,167 @@
     .bg-clc     { background: #1C2A38; }
 
     /* Inline brand logos */
-    .logo-shopify { width: 68%; object-fit: contain; }
+    .highlight-img a,
+    .work-img a {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
 
-    .logo-td { width: 100%; height: 100%; object-fit: cover; }
-    .logo-clc { width: 100%; height: 100%; object-fit: cover; }
+    .highlight-img a img,
+    .work-img a img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .logo-shopify {
+      width: auto;
+      max-width: 68%;
+      max-height: 68%;
+      object-fit: contain;
+    }
+
+    .logo-td,
+    .logo-clc {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
     .fav-btn {
-      position: absolute; bottom: 4px; right: 4px;
-      width: 16px; height: 16px; border-radius: 50%;
-      background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;
+      position: absolute; bottom: 8px; right: 8px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.2s ease, background 0.2s ease;
     }
-    .fav-btn svg { width: 8px; height: 8px; fill: none; stroke: #aaa; stroke-width: 2; }
-    .highlight-info { padding: 5px 6px 6px; }
-    .highlight-title { font-size: 7.5px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 1px; }
-    .highlight-org { font-size: 7px; color: #aaa; }
-    .highlight-date { font-size: 6.5px; background: #f0f0f0; border-radius: 4px; padding: 1px 4px; color: #bbb; display: inline-block; margin-top: 2px; }
+    .fav-btn:hover { transform: scale(1.08); }
+    .fav-btn.active { background: #5b3eff; }
+    .fav-btn.active svg { stroke: #fff; }
+    .fav-btn svg { width: 10px; height: 10px; fill: none; stroke: #aaa; stroke-width: 2; }
+    .highlight-info { padding: 10px 12px 14px; }
+    .highlight-title { font-size: 11px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 6px; }
+    .highlight-org { font-size: 10px; color: #6b7280; margin-bottom: 6px; }
+    .highlight-date { font-size: 9px; background: #f0f0f0; border-radius: 6px; padding: 4px 8px; color: #64748b; display: inline-block; margin-top: 4px; }
 
 
     /* ── Category pills (all one colour) ── */
     .category-pills {
-      display: flex; align-items: center; gap: 5px;
-      padding: 6px 8px; flex-shrink: 0; overflow: hidden;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 14px 16px; flex-shrink: 0;
+      background: rgba(255,255,255,0.95); border-radius: 24px; border: 1px solid rgba(15,23,42,0.08);
+      margin: 10px 18px 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
     }
     .cat-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 11px 4px 8px; border-radius: 20px;
-      background: #111; color: #fff;
-      font-size: 8.5px; font-weight: 500; white-space: nowrap; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; border-radius: 999px;
+      background: #fff; color: #334155;
+      font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0; cursor: pointer;
+      border: 1px solid rgba(15,23,42,0.08);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
-    .cat-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); flex-shrink: 0; }
+    .cat-pill:hover { background: #f8fafc; transform: translateY(-1px); }
+    .cat-pill.active { background: #5b3eff; color: #fff; border-color: #5b3eff; }
+    .cat-pill.active:hover { background: #5b3eff; }
     .clickable { cursor: pointer; }
-    .cat-pill.active { background: #5b3eff; color: #fff; }
     .sort-pill.active { border-color: #5b3eff; box-shadow: inset 0 0 0 1px rgba(91,62,255,0.2); }
-    .highlight-card, .work-card { transition: opacity 0.2s ease, transform 0.2s ease; }
+    .sort-pill.light.active { border-color: #5b3eff; background: #eef1ff; color: #111; }
+    .filter-icon-btn.active { border-color: #5b3eff; background: #eef1ff; }
+    .highlight-card, .work-card { transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
     .highlight-card.hidden, .work-card.hidden { opacity: 0; transform: scale(0.98); display: none; }
 
     /* ── Sort/Filter bar (matching screenshot) ── */
     .filter-bar {
-      display: flex; align-items: center; gap: 8px;
-      padding: 7px 10px; background: #fff;
-      border-top: 1px solid #f0f0f0; border-bottom: 1px solid #f0f0f0;
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 18px; background: transparent;
+      border-top: none; border-bottom: none;
       flex-shrink: 0;
+      margin: 10px 18px 0;
     }
+    .filter-bar .sort-pill { min-width: 120px; }
     .filter-icon-btn {
-      width: 30px; height: 30px; border-radius: 50%;
+      width: 34px; height: 34px; border-radius: 50%;
       background: #f2f2f2; border: 1px solid #e5e5e5;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .filter-icon-btn svg { width: 13px; height: 13px; fill: none; stroke: #555; stroke-width: 2; stroke-linecap: round; }
     .sort-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 14px; border-radius: 30px;
-      font-size: 10px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 30px;
+      font-size: 11px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
     }
     .sort-pill.dark { background: #111; color: #fff; }
-    .sort-pill.light { background: #fff; color: #222; border: 1.5px solid #ddd; }
+    .sort-pill.light { background: rgba(255,255,255,0.85); color: #222; border: 1.5px solid rgba(15,23,42,0.1); }
     .sort-caret { font-size: 8px; opacity: 0.7; }
 
     /* ── Work grid ── */
-    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; padding: 7px 8px; flex-shrink: 0; }
-    .work-card { background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid #F0F0F0; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding: 18px 20px 22px; flex-shrink: 0; }
+    .work-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid rgba(15,23,42,0.08); box-shadow: 0 10px 30px rgba(15,23,42,0.06); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .work-card:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(15,23,42,0.12); }
     .work-img {
-      width: 100%; height: 52px; position: relative;
+      width: 100%; height: 120px; position: relative;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    .work-badge { position: absolute; top: 4px; left: 4px; background: #111; color: #fff; font-size: 6px; font-weight: 700; border-radius: 4px; padding: 1px 5px; }
-    .work-info { padding: 6px 7px 7px; }
-    .work-title { font-size: 7.5px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 1px; }
-    .work-company { font-size: 7px; color: #888; }
-    .work-dates { font-size: 6.5px; color: #bbb; margin-bottom: 4px; }
-    .work-bullets { list-style: none; border-top: 1px solid #f5f5f5; padding-top: 4px; display: flex; flex-direction: column; gap: 2px; }
-    .work-bullets li { font-size: 6.5px; color: #777; line-height: 1.4; padding-left: 6px; position: relative; }
-    .work-bullets li::before { content: '·'; position: absolute; left: 0; color: #ccc; font-size: 9px; line-height: 1.2; }
+    .work-badge { position: absolute; top: 12px; left: 12px; background: rgba(17,24,39,0.9); color: #fff; font-size: 10px; font-weight: 700; border-radius: 999px; padding: 5px 12px; }
+    .work-info { padding: 12px 14px 16px; }
+    .work-title { font-size: 14px; font-weight: 700; color: #111; line-height: 1.35; margin-bottom: 10px; }
+    .work-company { font-size: 12px; color: #475569; margin-bottom: 8px; }
+    .work-dates { font-size: 11px; color: #64748b; margin-bottom: 12px; }
+    .work-bullets { list-style: none; border-top: 1px solid rgba(15,23,42,0.06); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .work-bullets li { font-size: 12px; color: #475569; line-height: 1.6; padding-left: 10px; position: relative; }
+    .work-bullets li::before { content: '•'; position: absolute; left: 0; color: #5b3eff; font-size: 16px; line-height: 1; top: 0; }
 
     /* ── Bottom row ── */
-    .bottom-row { display: flex; gap: 7px; padding: 0 8px; margin-top: 6px; flex-shrink: 0; }
-    .bottom-card { flex: 1; background: #fff; border-radius: 8px; padding: 7px 9px; border: 1px solid #F0F0F0; }
-    .bottom-heading { font-size: 7.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #bbb; margin-bottom: 5px; }
-    .edu-row { display: flex; align-items: flex-start; gap: 5px; margin-bottom: 5px; }
+    .bottom-row { display: flex; gap: 14px; padding: 0 18px; margin-top: 18px; flex-shrink: 0; }
+    .bottom-card { flex: 1; background: #fff; border-radius: 12px; padding: 14px 16px; border: 1px solid #F0F0F0; }
+    .bottom-heading { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8b8b8b; margin-bottom: 12px; }
+    .edu-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
     .edu-row:last-child { margin-bottom: 0; }
-    .edu-icon { width: 20px; height: 20px; background: #f0f0f0; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
-    .edu-name { font-size: 7.5px; font-weight: 600; line-height: 1.3; margin-bottom: 1px; }
-    .edu-sub { font-size: 6.5px; color: #aaa; }
-    .achieve-row { display: flex; align-items: flex-start; gap: 5px; margin-bottom: 5px; }
+    .edu-icon { width: 22px; height: 22px; background: #f0f0f0; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+    .edu-name { font-size: 11px; font-weight: 600; line-height: 1.4; margin-bottom: 2px; }
+    .edu-sub { font-size: 10px; color: #6b7280; }
+    .achieve-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
     .achieve-row:last-child { margin-bottom: 0; }
-    .achieve-name { font-size: 7.5px; font-weight: 600; margin-bottom: 1px; }
-    .achieve-desc { font-size: 6.5px; color: #999; line-height: 1.4; }
+    .achieve-name { font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+    .achieve-desc { font-size: 10px; color: #6b7280; line-height: 1.6; }
 
     /* ── Contact bar ── */
     .contact-bar {
-      margin: 6px 8px 8px; background: #fff; border-radius: 28px;
-      padding: 7px 12px; display: flex; align-items: center; gap: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.09); flex-shrink: 0;
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      margin: 0;
+      width: min(620px, calc(100% - 40px));
+      background: rgba(255,255,255,0.98);
+      border: 1px solid rgba(15,23,42,0.08);
+      border-radius: 999px;
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 24px 70px rgba(15,23,42,0.14);
+      backdrop-filter: blur(16px);
+      flex-shrink: 0; z-index: 20;
     }
-    .contact-text { flex: 1; font-size: 9.5px; color: #bbb; }
+    .contact-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #f7f7fb;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon svg { width: 16px; height: 16px; }
+    .contact-text { flex: 1; font-size: 13px; color: #111; font-weight: 600; letter-spacing: -0.01em; text-align: left; }
     .contact-arrow {
-      width: 22px; height: 22px; background: #5b3eff; border-radius: 50%;
+      width: 42px; height: 42px; background: #5b3eff; border-radius: 50%;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 18px 40px rgba(91,62,255,0.22);
+      border: none;
+      cursor: pointer;
     }
-    .contact-arrow svg { width: 9px; height: 9px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-arrow svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
   </style>
 </head>
 <body>
@@ -345,45 +506,7 @@
 
   <div class="page">
 
-    <!-- ══════════ BROWSER CHROME ══════════ -->
-    <div class="browser-chrome">
-      <div class="chrome-titlebar">
-        <div class="traffic-lights">
-          <span class="tl red"></span>
-          <span class="tl yellow"></span>
-          <span class="tl green"></span>
-        </div>
-        <div class="chrome-tabs-area">
-          <div class="chrome-tab">
-            <img class="tab-favicon" src="shop-icon.png" alt="" />
-            <span>Shop — Rachel Farewell</span>
-            <span class="tab-close">×</span>
-          </div>
-        </div>
-      </div>
-      <div class="chrome-toolbar">
-        <div class="nav-btn">
-          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-        </div>
-        <div class="nav-btn">
-          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
-        <div class="address-bar">
-          <span class="addr-lock">🔒</span>
-          <span class="addr-text">shop.app/m/rachelfarewell</span>
-        </div>
-        <div class="toolbar-btns">
-          <div class="toolbar-btn">
-            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </div>
-          <div class="toolbar-btn">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2" fill="#666"/><circle cx="12" cy="12" r="1.2" fill="#666"/><circle cx="12" cy="19" r="1.2" fill="#666"/></svg>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════════ BROWSER BODY ══════════ -->
+    <!-- ══════════ PAGE BODY ══════════ -->
     <div class="browser-body">
 
       <!-- Sidebar -->
@@ -396,14 +519,6 @@
           </a>
         </div>
 
-        <!-- Store avatar pill -->
-        <div class="sidebar-store-pill">
-          <a href="https://shop.app/m/rachelfarewell" target="_blank" rel="noreferrer noopener">
-            <img src="https://cdn.shopify.com/b/u2-files-production-bucket/s7zrsqfebv7b3w4j4onbzctc9nlj.webp" alt="RF" />
-          </a>
-          <svg viewBox="0 0 14 10"><line x1="0" y1="1" x2="14" y2="1"/><line x1="0" y1="5" x2="14" y2="5"/><line x1="0" y1="9" x2="14" y2="9"/></svg>
-        </div>
-
         <!-- Nav icons — centered vertically -->
         <div class="sidebar-icons">
           <!-- Home -->
@@ -414,10 +529,9 @@
           <div class="sidebar-icon">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           </div>
-          <!-- Cart (active, purple circle, white cart icon, number badge) -->
+          <!-- Cart (active, exact image) -->
           <div class="sidebar-icon active">
-            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-            <div class="sidebar-badge">9</div>
+            <img src="cart-icon.png" alt="Cart" />
           </div>
           <!-- Tag -->
           <div class="sidebar-icon">
@@ -449,53 +563,46 @@
 
         <!-- Hero -->
         <div class="hero">
-          <img class="hero-bg" src="hero-bg.jpg" alt="" />
-          <div class="hero-overlay"></div>
           <nav class="hero-nav">
-            <div class="hero-nav-avatar">
-              <a href="https://shop.app/m/rachelfarewell" target="_blank" rel="noreferrer noopener">
-                <img src="https://cdn.shopify.com/b/u2-files-production-bucket/s7zrsqfebv7b3w4j4onbzctc9nlj.webp" alt="RF" />
-              </a>
+            <div class="hero-nav-brand">
+              <div class="hero-nav-avatar">
+                <img src="https://cdn.shopify.com/b/u2-files-production-bucket/s7zrsqfebv7b3w4j4onbzctc9nlj.webp" alt="Face" />
+              </div>
+              <div class="hero-nav-menu">
+                <svg viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
+              </div>
             </div>
             <button class="follow-btn">Follow</button>
           </nav>
           <div class="hero-content">
             <div class="hero-name">Rachel Farewell</div>
+            <div class="hero-description">Revenue enablement and growth systems for merchants, enterprise teams, and digital-first brands.</div>
             <div class="hero-sub">
-              <span class="hero-stars">★★★★★</span>
-              <span>Senior Specialist, Revenue Education &amp; Enablement · Toronto, ON</span>
+              <span class="hero-rating">5</span>
+              <span class="hero-sub-star">★</span>
+              <span>Toronto, Canada</span>
             </div>
+          </div>
+          <div class="hero-skill-row">
+            <div class="hero-skill-pill">Qualitative & Quantitative Analysis</div>
+            <div class="hero-skill-pill">Storytelling & Communication</div>
+            <div class="hero-skill-pill">Program Management</div>
+            <div class="hero-skill-pill">Translating Insights into Action</div>
+            <div class="hero-skill-pill">AI-Powered Tool Development</div>
+            <div class="hero-skill-pill">AI Advocacy & Adoption</div>
           </div>
         </div>
 
-        <!-- Tabs -->
         <div class="tabs">
-          <div class="tab active">
-            <span class="tab-icon">⭐</span>
-            Featured
-          </div>
-          <div class="tab">
-            <span class="tab-icon">💼</span>
-            Experience
-          </div>
-          <div class="tab">
-            <span class="tab-icon">⚡</span>
-            Skills
-          </div>
-          <div class="tab">
-            <span class="tab-icon">🎓</span>
-            Education
-          </div>
-          <div class="tab">
-            <span class="tab-icon">🏆</span>
-            Achievements
-          </div>
+          <div class="tab active" data-tab="featured"><span class="tab-icon">★</span>Featured</div>
+          <div class="tab" data-tab="skills"><span class="tab-icon">★</span>Skills</div>
+          <div class="tab" data-tab="experience"><span class="tab-icon">★</span>Experience</div>
         </div>
 
         <div class="content">
 
           <!-- For You -->
-          <div class="section">
+          <div class="section" data-panel="featured">
             <div class="section-title">For you</div>
             <div class="highlight-row">
 
@@ -572,20 +679,8 @@
             </div>
           </div>
 
-
-<!-- Category pills — all one colour -->
-          <div class="category-pills">
-            <div class="cat-pill clickable" data-filter="Leadership"><div class="cat-dot"></div>Leadership</div>
-            <div class="cat-pill clickable" data-filter="Enablement"><div class="cat-dot"></div>Enablement</div>
-            <div class="cat-pill clickable" data-filter="Learning Design"><div class="cat-dot"></div>Learning Design</div>
-            <div class="cat-pill clickable" data-filter="AI &amp; Tools"><div class="cat-dot"></div>AI &amp; Tools</div>
-            <div class="cat-pill clickable" data-filter="Strategy"><div class="cat-dot"></div>Strategy</div>
-            <div class="cat-pill clickable" data-filter="eCommerce"><div class="cat-dot"></div>eCommerce</div>
-            <div class="cat-pill clickable" data-filter="Data &amp; Insights"><div class="cat-dot"></div>Data &amp; Insights</div>
-          </div>
-
           <!-- Filter/Sort bar -->
-          <div class="filter-bar">
+          <div class="filter-bar" data-panel="skills">
               <div class="filter-icon-btn clickable" data-filter="available">
               <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
             </div>
@@ -596,7 +691,7 @@
           </div>
 
           <!-- Work grid -->
-          <div class="work-grid">
+          <div class="work-grid" data-panel="featured experience">
 
             <div class="work-card" data-company="Shopify" data-date="2022" data-employment="full-time" data-available="true" data-sales="95">
               <div class="work-img bg-shopify">
@@ -655,11 +750,65 @@
               </div>
             </div>
 
+            <div class="work-card" data-company="Shopify" data-date="2021" data-employment="full-time" data-available="true" data-sales="88">
+              <div class="work-img bg-shopify">
+                <a href="https://shopify.com" target="_blank" rel="noreferrer noopener">
+                  <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
+                </a>
+              </div>
+              <div class="work-info">
+                <div class="work-title">Merchant Enablement Lead</div>
+                <div class="work-company">Shopify</div>
+                <div class="work-dates">Jun 2021 – Mar 2022</div>
+                <ul class="work-bullets">
+                  <li>Developed onboarding playbooks for 120+ enterprise merchants</li>
+                  <li>Scaled training programs across Payments, Fulfillment, and Growth</li>
+                  <li>Streamlined merchant workflows to reduce time-to-launch by 35%</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="work-card" data-company="Tina Davies Professional" data-date="2020" data-employment="contract" data-available="true" data-sales="64">
+              <div class="work-img bg-tina">
+                <a href="https://tinadaviesprofessional.com" target="_blank" rel="noreferrer noopener">
+                  <img class="logo-td" src="tina-davies-logo.jpg" alt="Tina Davies Professional" />
+                </a>
+              </div>
+              <div class="work-info">
+                <div class="work-title">Growth &amp; Operations Consultant</div>
+                <div class="work-company">Tina Davies Professional</div>
+                <div class="work-dates">Apr 2020 – Dec 2020</div>
+                <ul class="work-bullets">
+                  <li>Built campaign measurement dashboards for retail conversion uplift</li>
+                  <li>Defined customer journey standards for 15 seasonal launches</li>
+                  <li>Coached cross-functional teams on merchandising, UX, and retention</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="work-card" data-company="Canada Learning Code" data-date="2016" data-employment="contract" data-available="true" data-sales="40">
+              <div class="work-img bg-clc">
+                <a href="https://canadalearningcode.ca" target="_blank" rel="noreferrer noopener">
+                  <img class="logo-clc" src="clc-logo.png" alt="Canada Learning Code" />
+                </a>
+              </div>
+              <div class="work-info">
+                <div class="work-title">Community Programs Lead</div>
+                <div class="work-company">Canada Learning Code</div>
+                <div class="work-dates">Jan 2016 – Dec 2016</div>
+                <ul class="work-bullets">
+                  <li>Designed digital literacy programs for 4,000+ students</li>
+                  <li>Coordinated national speaker tours and government partnership events</li>
+                  <li>Translated learning goals into scalable curriculum and support tools</li>
+                </ul>
+              </div>
+            </div>
+
           </div>
 
           <!-- Education + Achievements -->
           <div class="bottom-row">
-            <div class="bottom-card">
+            <div class="bottom-card" data-panel="education">
               <div class="bottom-heading">Education</div>
               <div class="edu-row">
                 <div class="edu-icon">🎓</div>
@@ -676,7 +825,7 @@
                 </div>
               </div>
             </div>
-            <div class="bottom-card">
+            <div class="bottom-card" data-panel="achievements">
               <div class="bottom-heading">Achievements</div>
               <div class="achieve-row">
                 <span style="font-size:12px;flex-shrink:0;">🎤</span>
@@ -697,10 +846,13 @@
 
           <!-- Contact bar -->
           <div class="contact-bar">
-            <span class="contact-text">Want to connect?</span>
-            <div class="contact-arrow">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="#111" stroke-width="1.8"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg>
             </div>
+            <span class="contact-text">What are you shopping for today?</span>
+            <button class="contact-arrow" type="button" aria-label="Search">
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
           </div>
 
         </div><!-- .content -->
@@ -716,14 +868,19 @@
       const filterButtons = [...document.querySelectorAll('.sort-pill.clickable[data-filter]')];
       const highlightCards = [...document.querySelectorAll('.highlight-card')];
       const workCards = [...document.querySelectorAll('.work-card')];
+      const favButtons = [...document.querySelectorAll('.fav-btn')];
       const workGrid = document.querySelector('.work-grid');
+      const tabs = [...document.querySelectorAll('.tab[data-tab]')];
+      const panels = [...document.querySelectorAll('[data-panel]')];
+      const contactBar = document.querySelector('.contact-bar');
       const state = {
         activeCategories: new Set(),
         availableOnly: false,
         fullTime: false,
         shopify: false,
         since2019: false,
-        sortBy: 'date'
+        sortBy: 'date',
+        activeTab: 'featured'
       };
 
       function normalize(value) {
@@ -758,6 +915,29 @@
         workCards.forEach(card => card.classList.toggle('hidden', !cardMatches(card)));
       }
 
+      function showTab(tabName) {
+        state.activeTab = tabName;
+        tabs.forEach(tab => tab.classList.toggle('active', tab.dataset.tab === tabName));
+
+        panels.forEach(panel => {
+          const panelsFor = (panel.dataset.panel || '').split(' ').map(p => p.trim());
+          if (!panelsFor.length) return;
+          if (tabName === 'featured') {
+            panel.classList.toggle('hidden', !panelsFor.some(p => ['featured', 'skills', 'experience'].includes(p)));
+          } else {
+            panel.classList.toggle('hidden', !panelsFor.includes(tabName));
+          }
+        });
+
+        if (contactBar) {
+          contactBar.classList.remove('hidden');
+        }
+
+        const url = new URL(window.location);
+        url.searchParams.set('tab', tabName);
+        window.history.replaceState({}, '', url);
+      }
+
       function sortWork() {
         const ordered = [...workCards];
         if (state.sortBy === 'sales') {
@@ -767,6 +947,7 @@
           ordered.sort((a, b) => (parseInt(b.dataset.date, 10) || 0) - (parseInt(a.dataset.date, 10) || 0));
           sortBtn.innerHTML = 'Sort by Newest <span class="sort-caret">▾</span>';
         }
+        sortBtn.classList.toggle('active', state.sortBy === 'sales');
         ordered.forEach(node => workGrid.appendChild(node));
       }
 
@@ -780,6 +961,12 @@
           }
           pill.classList.toggle('active', state.activeCategories.has(filter));
           updateVisibility();
+        });
+      });
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          showTab(tab.dataset.tab);
         });
       });
 
@@ -816,6 +1003,28 @@
         });
       }
 
+      favButtons.forEach(btn => {
+        btn.addEventListener('click', event => {
+          event.stopPropagation();
+          btn.classList.toggle('active');
+          const card = btn.closest('.highlight-card, .work-card');
+          if (card) card.classList.toggle('favourited', btn.classList.contains('active'));
+        });
+      });
+
+      function openCardLink(card) {
+        const link = card.querySelector('a[href]');
+        if (!link) return;
+        window.open(link.href, '_blank');
+      }
+
+      [...highlightCards, ...workCards].forEach(card => {
+        card.addEventListener('click', event => {
+          if (event.target.closest('.fav-btn')) return;
+          openCardLink(card);
+        });
+      });
+
       const params = new URLSearchParams(location.search);
       if (params.get('inStock') === 'true') {
         state.availableOnly = true;
@@ -825,6 +1034,11 @@
         state.sortBy = 'sales';
       }
 
+      if (params.get('tab')) {
+        showTab(params.get('tab'));
+      } else {
+        showTab(state.activeTab);
+      }
       sortWork();
       updateVisibility();
     })();
