@@ -284,20 +284,28 @@
     .hero-link svg { width: 18px; height: 18px; display: block; }
     .hero-stars { color: #f59e0b; font-size: 10px; }
     .hero-skill-row {
-      display: flex; flex-wrap: nowrap; justify-content: center; gap: 10px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      row-gap: 10px;
       margin-top: 18px;
-      overflow-x: auto;
       padding-bottom: 4px;
+    }
+    .section[data-panel="skills"] .hero-skill-row {
+      justify-content: flex-start;
     }
     .hero-skill-pill {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 8px 14px; border-radius: 999px;
-      background: rgba(255,255,255,0.24); color: #111;
-      font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.9); color: #111;
+      font-size: 11px; font-weight: 700; border: 1px solid rgba(148,163,184,0.32);
       box-shadow: none;
       min-width: 0;
       white-space: nowrap;
       text-align: center;
+    }
+    .section[data-panel="skills"] .hero-skill-pill {
+      background: rgba(91,62,255,0.08);
+      border-color: rgba(91,62,255,0.22);
+      color: #111;
     }
     .collection-row {
       display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center;
@@ -460,6 +468,7 @@
     .filter-icon-btn.active { border-color: #5b3eff; background: #eef1ff; }
     .highlight-card, .work-card { transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
     .highlight-card.hidden, .work-card.hidden { opacity: 0; transform: scale(0.98); display: none; }
+    .hidden { display: none !important; }
 
     /* ── Sort/Filter bar (matching screenshot) ── */
     .filter-bar {
@@ -612,7 +621,7 @@
 
         <!-- Profile photo bottom -->
         <div class="sidebar-avatar">
-          <a href="https://shop.app/m/rachelfarewell" target="_blank" rel="noreferrer noopener">
+          <a href="https://www.linkedin.com/in/rachelfarewell/" target="_blank" rel="noreferrer noopener">
             <img src="https://cdn.shopify.com/b/u2-files-production-bucket/s7zrsqfebv7b3w4j4onbzctc9nlj.webp" alt="RF" />
           </a>
         </div>
@@ -639,7 +648,7 @@
                 <svg viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
               </div>
             </div>
-            <button class="follow-btn">Follow</button>
+            <a class="follow-btn" href="https://www.linkedin.com/in/rachelfarewell/" target="_blank" rel="noreferrer noopener">Follow</a>
           </nav>
           <div class="hero-content">
             <div class="hero-mark">
@@ -654,18 +663,17 @@
             </div>
           </div>
           <div class="hero-skill-row">
-            <div class="hero-skill-pill">Qualitative & Quantitative Analysis</div>
-            <div class="hero-skill-pill">Communications</div>
+            <div class="hero-skill-pill">eCommerce Strategy</div>
+            <div class="hero-skill-pill">Data & Insights</div>
             <div class="hero-skill-pill">Program Management</div>
-            <div class="hero-skill-pill">Translating Insights into Action</div>
             <div class="hero-skill-pill">AI Advocacy & Adoption</div>
           </div>
         </div>
 
         <div class="tabs">
           <div class="tab active" data-tab="featured"><span class="tab-icon">★</span>Featured</div>
-          <div class="tab" data-tab="skills"><span class="tab-icon">★</span>Skills</div>
-          <div class="tab" data-tab="experience"><span class="tab-icon">★</span>Experience</div>
+          <div class="tab" data-tab="skills">Skills</div>
+          <div class="tab" data-tab="experience">Experience</div>
         </div>
 
         <div class="content">
@@ -675,18 +683,29 @@
             <div class="section-title">For you</div>
             <div class="highlight-row">
 
-              <div class="highlight-card" data-tags="AI &amp; Tools, Enablement, eCommerce" data-company="Shopify">
+                <div class="highlight-card" data-tags="Enterprise, Enablement, Tools" data-company="Shopify">
                 <div class="highlight-img bg-shopify">
                   <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
                   <div class="fav-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
                 </div>
                 <div class="highlight-info">
-                  <div class="highlight-title">AI-Powered Internal Tools</div>
+                  <div class="highlight-title">Enterprise Enablement Programming at Scale</div>
                   <div class="highlight-org">Shopify</div>
-                  <div class="highlight-date">2022–Present</div>
+                  <div class="highlight-date">2025</div>
                 </div>
               </div>
 
+              <div class="highlight-card" data-tags="Revenue, Enablement, eCommerce" data-company="Tina Davies Professional">
+                <div class="highlight-img bg-tina">
+                  <img class="logo-td" src="tina-davies-logo.jpg" alt="Tina Davies Professional" />
+                  <div class="fav-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+                </div>
+                <div class="highlight-info">
+                  <div class="highlight-title">30% YoY Revenue Growth</div>
+                  <div class="highlight-org">Tina Davies Professional</div>
+                  <div class="highlight-date">2019–2022</div>
+                </div>
+              </div>
 
               <div class="highlight-card" data-tags="Fraud, eCommerce, Operations" data-company="Tina Davies Professional">
                 <div class="highlight-img bg-tina">
@@ -696,7 +715,7 @@
                 <div class="highlight-info">
                   <div class="highlight-title">~$300K Fraud Prevention</div>
                   <div class="highlight-org">Tina Davies Professional</div>
-                  <div class="highlight-date">2021</div>
+                  <div class="highlight-date">2019–2022</div>
                 </div>
               </div>
 
@@ -708,19 +727,7 @@
                 <div class="highlight-info">
                   <div class="highlight-title">77% Conversion Lift</div>
                   <div class="highlight-org">Tina Davies Professional</div>
-                  <div class="highlight-date">2020</div>
-                </div>
-              </div>
-
-              <div class="highlight-card" data-tags="Enterprise, Enablement, Tools" data-company="Shopify">
-                <div class="highlight-img bg-shopify">
-                  <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
-                  <div class="fav-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-                </div>
-                <div class="highlight-info">
-                  <div class="highlight-title">Designed and delivered resources across 15 verticals to 150+ enterprise-focused revenue-generating roles</div>
-                  <div class="highlight-org">Shopify</div>
-                  <div class="highlight-date">2023</div>
+                  <div class="highlight-date">2019–2022</div>
                 </div>
               </div>
 
@@ -739,19 +746,39 @@
             </div>
           </div>
 
-          <!-- Filter/Sort bar -->
-          <div class="filter-bar" data-panel="skills">
-              <div class="filter-icon-btn clickable" data-filter="available">
-              <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
+          <div class="section hidden" data-panel="skills">
+            <div class="section-title">Skills</div>
+            <div class="hero-skill-row">
+              <div class="hero-skill-pill">Stakeholder Management</div>
+              <div class="hero-skill-pill">Consumer Insights</div>
+              <div class="hero-skill-pill">CPG & DTC Market Knowledge</div>
+              <div class="hero-skill-pill">Merchandising</div>
+              <div class="hero-skill-pill">Data Synthesis & Insights</div>
+              <div class="hero-skill-pill">Program/Project Management</div>
+              <div class="hero-skill-pill">Cross-Functional Collaboration</div>
+              <div class="hero-skill-pill">User-Centric Design</div>
+              <div class="hero-skill-pill">AI Advocacy & Adoption</div>
+              <div class="hero-skill-pill">Conversion Rate Optimization (CRO)</div>
+              <div class="hero-skill-pill">Internal Communications</div>
+              <div class="hero-skill-pill">Qualitative & Quantitative Analysis</div>
             </div>
-            <div class="sort-pill dark clickable" data-sort="date">Sort by <span class="sort-caret">▾</span></div>
-            <div class="sort-pill light clickable" data-filter="full-time">Full-time</div>
-            <div class="sort-pill light clickable" data-filter="shopify">Shopify <span class="sort-caret">▾</span></div>
-            <div class="sort-pill dark clickable" data-filter="since-2019">2019–present</div>
           </div>
 
-          <!-- Work grid -->
-          <div class="work-grid" data-panel="featured experience">
+          <!-- Experience panel -->
+          <div class="section hidden" data-panel="experience">
+            <div class="section-title">Experience</div>
+            <div class="filter-bar">
+              <div class="filter-icon-btn clickable" data-filter="available">
+              <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
+              </div>
+              <div class="sort-pill dark clickable" data-sort="date">Sort by <span class="sort-caret">▾</span></div>
+              <div class="sort-pill light clickable" data-filter="full-time">Full-time</div>
+              <div class="sort-pill light clickable" data-filter="shopify">Shopify <span class="sort-caret">▾</span></div>
+              <div class="sort-pill dark clickable" data-filter="since-2019">2016–present</div>
+            </div>
+
+            <!-- Work grid -->
+            <div class="work-grid">
 
             <div class="work-card" data-company="Shopify" data-date="2022" data-employment="full-time" data-available="true" data-sales="95">
               <div class="work-img bg-shopify">
@@ -872,6 +899,7 @@
             </div>
 
           </div>
+        </div>
 
           <!-- Education + Achievements -->
           <div class="bottom-row">
@@ -912,15 +940,15 @@
           </div>
 
           <!-- Contact bar -->
-          <div class="contact-bar">
+          <a class="contact-bar" href="https://www.linkedin.com/in/rachelfarewell/" target="_blank" rel="noreferrer noopener">
             <div class="contact-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="#111" stroke-width="1.8"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg>
             </div>
             <span class="contact-text">What are you shopping for today?</span>
-            <button class="contact-arrow" type="button" aria-label="Search">
+            <div class="contact-arrow" aria-label="Search">
               <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
-          </div>
+            </div>
+          </a>
 
         </div><!-- .content -->
       </div><!-- .main -->
@@ -989,11 +1017,7 @@
         panels.forEach(panel => {
           const panelsFor = (panel.dataset.panel || '').split(' ').map(p => p.trim());
           if (!panelsFor.length) return;
-          if (tabName === 'featured') {
-            panel.classList.toggle('hidden', !panelsFor.some(p => ['featured', 'skills', 'experience'].includes(p)));
-          } else {
-            panel.classList.toggle('hidden', !panelsFor.includes(tabName));
-          }
+          panel.classList.toggle('hidden', !panelsFor.includes(tabName));
         });
 
         if (contactBar) {
