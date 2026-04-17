@@ -11,7 +11,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #EFF2F8;
+      background: url("bckgrnd.jpg") center/cover no-repeat fixed;
       display: flex; flex-direction: column; align-items: stretch;
       padding: 0;
       color: #111;
@@ -100,7 +100,7 @@
     /* ════════════════════════════════
        BROWSER BODY
     ════════════════════════════════ */
-    .browser-body { flex: 1; display: flex; min-height: 100vh; overflow: hidden; background: #f7f8fb; min-width: 0; align-items: stretch; }
+    .browser-body { flex: 1; display: flex; min-height: 100vh; overflow: hidden; background: transparent; min-width: 0; align-items: stretch; }
 
     /* ── Sidebar ── */
     .sidebar {
@@ -109,12 +109,11 @@
       display: flex; flex-direction: column; align-items: center;
       padding: 10px 0 8px;
       border-right: 1px solid rgba(17, 24, 39, 0.06);
-      position: sticky;
+      position: fixed;
       top: 0;
-      align-self: stretch;
-      min-height: 100vh;
-      height: 100%;
-      z-index: 5;
+      left: 0;
+      height: 100vh;
+      z-index: 10;
     }
     /* Shop logo — top */
     .sidebar-shop-logo {
@@ -166,8 +165,8 @@
     /* ── Main ── */
     .main {
       flex: 1; display: flex; flex-direction: column; overflow-y: auto;
-      position: relative; width: 100%; min-height: 100vh;
-      margin-left: 0;
+      position: relative; width: calc(100% - 72px); min-height: 100vh;
+      margin-left: 72px;
       padding-right: 20px;
       padding-bottom: 160px;
     }
@@ -241,7 +240,26 @@
       box-shadow: 0 12px 28px rgba(15,23,42,0.16);
     }
     .hero-content { position: static; text-align: center; max-width: 720px; width: 100%; margin: 0 auto; }
-    .hero-name { font-size: 44px; font-weight: 800; color: #111; letter-spacing: -0.8px; line-height: 1.05; }
+    .hero-mark {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #111;
+      box-shadow: 0 14px 32px rgba(15,23,42,0.12);
+    }
+
+    .hero-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-name { font-size: 44px; font-weight: 800; color: #5b3eff; letter-spacing: -0.8px; line-height: 1.05; }
     .hero-description { margin-top: 14px; font-size: 16px; line-height: 1.7; color: #334155; max-width: 640px; }
     .hero-sub {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 18px;
@@ -266,17 +284,19 @@
     .hero-link svg { width: 18px; height: 18px; display: block; }
     .hero-stars { color: #f59e0b; font-size: 10px; }
     .hero-skill-row {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      display: flex; flex-wrap: nowrap; justify-content: center; gap: 10px;
       margin-top: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
     }
     .hero-skill-pill {
       display: inline-flex; align-items: center; justify-content: center;
-      padding: 10px 16px; border-radius: 999px;
+      padding: 8px 14px; border-radius: 999px;
       background: rgba(255,255,255,0.24); color: #111;
-      font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.35);
+      font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.35);
       box-shadow: none;
-      min-width: 190px;
-      white-space: normal;
+      min-width: 0;
+      white-space: nowrap;
       text-align: center;
     }
     .collection-row {
@@ -310,7 +330,7 @@
       transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
     .tab:hover { transform: translateY(-1px); }
-    .tab.active { background: #111; color: #fff; border-color: #111; }
+    .tab.active { background: #5b3eff; color: #fff; border-color: #5b3eff; }
     .tab-icon { font-size: 11px; line-height: 1; flex-shrink: 0; }
 
     /* ── Content area ── */
@@ -332,6 +352,9 @@
     .bg-shopify { background: #EBF5EB; }
     .bg-tina    { background: #D4968A; }
     .bg-clc     { background: #1C2A38; }
+    .bg-publicis { background: #F7F3FF; }
+    .bg-hubba    { background: #FAF3EB; }
+    .bg-ago      { background: #E7F0FF; }
 
     /* Inline brand logos */
     .highlight-img a,
@@ -343,24 +366,56 @@
       justify-content: center;
     }
 
-    .highlight-img a img,
-    .work-img a img {
+    .bg-clc .highlight-img a,
+    .bg-clc .work-img a,
+    .bg-tina .highlight-img a,
+    .bg-tina .work-img a,
+    .highlight-img.bg-clc a,
+    .work-img.bg-clc a,
+    .highlight-img.bg-tina a,
+    .work-img.bg-tina a {
+      align-items: stretch;
+      justify-content: stretch;
+    }
+
+    .highlight-img a img:not(.logo-clc):not(.logo-td),
+    .work-img a img:not(.logo-clc):not(.logo-td) {
       display: block;
-      max-width: 100%;
-      max-height: 100%;
+      width: auto;
+      height: auto;
+      max-width: 60%;
+      max-height: 60%;
     }
 
     .logo-shopify {
       width: auto;
-      max-width: 68%;
-      max-height: 68%;
+      max-width: 48%;
+      max-height: 48%;
       object-fit: contain;
     }
 
-    .logo-td,
+    .logo-company {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-td {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: cover;
+    }
+
     .logo-clc {
       width: 100%;
       height: 100%;
+      max-width: none;
+      max-height: none;
       object-fit: cover;
     }
 
@@ -426,7 +481,7 @@
       padding: 8px 16px; border-radius: 30px;
       font-size: 11px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
     }
-    .sort-pill.dark { background: #111; color: #fff; }
+    .sort-pill.dark { background: #5b3eff; color: #fff; }
     .sort-pill.light { background: rgba(255,255,255,0.85); color: #222; border: 1.5px solid rgba(15,23,42,0.1); }
     .sort-caret { font-size: 8px; opacity: 0.7; }
 
@@ -434,9 +489,21 @@
     .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding: 18px 20px 22px; flex-shrink: 0; }
     .work-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid rgba(15,23,42,0.08); box-shadow: 0 10px 30px rgba(15,23,42,0.06); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .work-card:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(15,23,42,0.12); }
+    .work-card.tall-work-card { min-height: 560px; }
     .work-img {
       width: 100%; height: 120px; position: relative;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .work-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .work-img img.logo-company,
+    .work-img img.logo-td,
+    .work-img img.logo-clc {
+      object-fit: cover;
     }
     .work-badge { position: absolute; top: 12px; left: 12px; background: rgba(17,24,39,0.9); color: #fff; font-size: 10px; font-weight: 700; border-radius: 999px; padding: 5px 12px; }
     .work-info { padding: 12px 14px 16px; }
@@ -575,8 +642,11 @@
             <button class="follow-btn">Follow</button>
           </nav>
           <div class="hero-content">
+            <div class="hero-mark">
+              <img src="logo.JPG" alt="Rachel Farewell logo" />
+            </div>
             <div class="hero-name">Rachel Farewell</div>
-            <div class="hero-description">Revenue enablement and growth systems for merchants, enterprise teams, and digital-first brands.</div>
+            <div class="hero-description">From 350+ SKUs across 17 global sales channels to AI-powered enablement at Shopify&nbsp;— I bridge merchant intuition and platform strategy to drive decisions that make products break through.</div>
             <div class="hero-sub">
               <span class="hero-rating">5</span>
               <span class="hero-sub-star">★</span>
@@ -585,10 +655,9 @@
           </div>
           <div class="hero-skill-row">
             <div class="hero-skill-pill">Qualitative & Quantitative Analysis</div>
-            <div class="hero-skill-pill">Storytelling & Communication</div>
+            <div class="hero-skill-pill">Communications</div>
             <div class="hero-skill-pill">Program Management</div>
             <div class="hero-skill-pill">Translating Insights into Action</div>
-            <div class="hero-skill-pill">AI-Powered Tool Development</div>
             <div class="hero-skill-pill">AI Advocacy & Adoption</div>
           </div>
         </div>
@@ -608,9 +677,7 @@
 
               <div class="highlight-card" data-tags="AI &amp; Tools, Enablement, eCommerce" data-company="Shopify">
                 <div class="highlight-img bg-shopify">
-                  <a href="https://shopify.com" target="_blank" rel="noreferrer noopener">
-                    <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
-                  </a>
+                  <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
                   <div class="fav-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
                 </div>
                 <div class="highlight-info">
@@ -620,11 +687,10 @@
                 </div>
               </div>
 
+
               <div class="highlight-card" data-tags="Fraud, eCommerce, Operations" data-company="Tina Davies Professional">
                 <div class="highlight-img bg-tina">
-                  <a href="https://tinadaviesprofessional.com" target="_blank" rel="noreferrer noopener">
-                    <img class="logo-td" src="tina-davies-logo.jpg" alt="Tina Davies Professional" />
-                  </a>
+                  <img class="logo-td" src="tina-davies-logo.jpg" alt="Tina Davies Professional" />
                   <div class="fav-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
                 </div>
                 <div class="highlight-info">
@@ -636,9 +702,7 @@
 
               <div class="highlight-card" data-tags="Conversion, UX, eCommerce" data-company="Tina Davies Professional">
                 <div class="highlight-img bg-tina">
-                  <a href="https://tinadaviesprofessional.com" target="_blank" rel="noreferrer noopener">
-                    <img class="logo-td" src="tina-davies-logo.jpg" alt="Tina Davies Professional" />
-                  </a>
+                  <img class="logo-td" src="tina-davies-logo.jpg" alt="Tina Davies Professional" />
                   <div class="fav-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
                 </div>
                 <div class="highlight-info">
@@ -650,13 +714,11 @@
 
               <div class="highlight-card" data-tags="Enterprise, Enablement, Tools" data-company="Shopify">
                 <div class="highlight-img bg-shopify">
-                  <a href="https://shopify.com" target="_blank" rel="noreferrer noopener">
-                    <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
-                  </a>
+                  <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
                   <div class="fav-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
                 </div>
                 <div class="highlight-info">
-                  <div class="highlight-title">Enabled 200+ Enterprise Teams</div>
+                  <div class="highlight-title">Designed and delivered resources across 15 verticals to 150+ enterprise-focused revenue-generating roles</div>
                   <div class="highlight-org">Shopify</div>
                   <div class="highlight-date">2023</div>
                 </div>
@@ -664,13 +726,11 @@
 
               <div class="highlight-card" data-tags="Community, Education, Speaking" data-company="Canada Learning Code">
                 <div class="highlight-img bg-clc">
-                  <a href="https://canadalearningcode.ca" target="_blank" rel="noreferrer noopener">
-                    <img class="logo-clc" src="clc-logo.png" alt="Canada Learning Code" />
-                  </a>
+                  <img class="logo-clc" src="CLC1.png" alt="Canada Learning Code" />
                   <div class="fav-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
                 </div>
                 <div class="highlight-info">
-                  <div class="highlight-title">Guest Speaker, Amazon Canada</div>
+                  <div class="highlight-title">Spoke on behalf of Canada Learning Code at Amazon Canada</div>
                   <div class="highlight-org">Canada Learning Code</div>
                   <div class="highlight-date">2016</div>
                 </div>
@@ -695,102 +755,109 @@
 
             <div class="work-card" data-company="Shopify" data-date="2022" data-employment="full-time" data-available="true" data-sales="95">
               <div class="work-img bg-shopify">
-                <a href="https://shopify.com" target="_blank" rel="noreferrer noopener">
-                  <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
-                </a>
+                <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
                 <div class="work-badge">Current</div>
               </div>
               <div class="work-info">
-                <div class="work-title">Senior Specialist, Revenue Education &amp; Enablement</div>
+                <div class="work-title">Senior Specialist, Revenue Learning &amp; Development</div>
                 <div class="work-company">Shopify</div>
                 <div class="work-dates">Sep 2022 – Present</div>
                 <ul class="work-bullets">
-                  <li>Lead strategic enablement programs across timelines, content, and stakeholder alignment</li>
-                  <li>Enabled ~200+ Enterprise &amp; Large Commercial teams across 15 industries</li>
-                  <li>Designed and deployed AI-powered internal tools for research &amp; coaching</li>
-                  <li>Partnered with Ernst &amp; Young and Accenture on global initiatives</li>
+                  <li>Design and deploy AI-powered internal tools adopted across Commercial teams, including a data dashboard surfacing insights beyond standard reporting, equipping Revenue teams to make more informed decisions</li>
+                  <li>Lead end-to-end design and execution of strategic enablement programs, owning timelines, content development, stakeholder alignment, and reporting across the full program lifecycle</li>
+                  <li>Designed and delivered resources across 15 verticals to 150+ enterprise-focused revenue-generating roles</li>
+                  <li>Owned end-to-end program management for large-scale enablement initiatives in partnership with global firms Ernst &amp; Young (EY) and Accenture, from scoping and design through to delivery</li>
+                  <li>Own the Revenue communications calendar — spanning product launches, campaigns, and enablement updates</li>
                 </ul>
               </div>
             </div>
 
             <div class="work-card" data-company="Shopify" data-date="2022" data-employment="full-time" data-available="true" data-sales="80">
               <div class="work-img bg-shopify">
-                <a href="https://shopify.com" target="_blank" rel="noreferrer noopener">
-                  <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
-                </a>
+                <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
               </div>
               <div class="work-info">
-                <div class="work-title">Product Support Network Specialist</div>
+                <div class="work-title">Specialist, Product Support Network (PSN)</div>
                 <div class="work-company">Shopify</div>
                 <div class="work-dates">Mar 2022 – Sep 2022</div>
                 <ul class="work-bullets">
-                  <li>Qualitative and quantitative analysis of merchant feedback</li>
-                  <li>Partnered with Product to shape decisions with merchant insights</li>
-                  <li>Built scalable pain point repositories across Product, UX &amp; Marketing</li>
+                  <li>Synthesized qualitative and quantitative merchant feedback into actionable insights that directly shaped product design and strategy</li>
+                  <li>Partnered with Product, UX, and Marketing teams to build repositories of merchant insights, creating a foundation for ongoing feedback loops between frontline merchant experience and internal product teams</li>
                 </ul>
               </div>
             </div>
 
             <div class="work-card" data-company="Tina Davies Professional" data-date="2019" data-employment="full-time" data-available="true" data-sales="70">
               <div class="work-img bg-tina">
-                <a href="https://tinadaviesprofessional.com" target="_blank" rel="noreferrer noopener">
-                  <img class="logo-td" src="tina-davies-logo.jpg" alt="Tina Davies Professional" />
-                </a>
+                <img class="logo-td" src="tina-davies-logo.jpg" alt="Tina Davies Professional" />
               </div>
               <div class="work-info">
-                <div class="work-title">eCommerce and Operations Manager</div>
+                <div class="work-title">eCommerce Manager</div>
                 <div class="work-company">Tina Davies Professional</div>
                 <div class="work-dates">Jan 2019 – Jan 2022</div>
                 <ul class="work-bullets">
-                  <li>Managed 350+ SKUs across 4 continents and 17 sales channels</li>
-                  <li>Launched fraud detection in Shopify Flow — prevented ~$300K in losses</li>
-                  <li>Led 3 Shopify Plus re-themes: 77% conversion lift, 15% AOV increase</li>
-                  <li>Directed BFCM initiatives: 30% YoY revenue growth</li>
+                  <li>Managed 17 international sales channels including 7 Shopify Plus and 10 Amazon storefronts, serving customers across D2C and B2B sites</li>
+                  <li>Merchandised 350+ SKUs across four international storefronts, using customer behavior data and sales trends to inform product featuring, collection sequencing, and seasonal priorities</li>
+                  <li>Owned all BFCM promotional planning and execution across four international eCommerce sites for three consecutive years, driving a 30% year-over-year revenue increase</li>
+                  <li>Led three Shopify Plus re-themes and full UX redesigns of product and category pages, using analytics, heatmaps, user testing, and direct customer interviews to drive a 77% total lift in conversion and 15% increase in AOV</li>
+                  <li>Researched fraud patterns and built an automated detection system in Shopify Flow, preventing ~$300K in potential revenue loss</li>
+                  <li>Managed external Shopify partner and agency relationships, overseeing delivery and testing, cross-team collaboration, and end-to-end project delivery</li>
+                  <li>Partnered directly with the COO to manage global inventory logistics across international warehouses, overseeing inbound and outbound flows with vendors and internal teams</li>
                 </ul>
               </div>
             </div>
 
-            <div class="work-card" data-company="Shopify" data-date="2021" data-employment="full-time" data-available="true" data-sales="88">
-              <div class="work-img bg-shopify">
-                <a href="https://shopify.com" target="_blank" rel="noreferrer noopener">
-                  <img class="logo-shopify" src="shopify-logo.svg" alt="Shopify" />
-                </a>
+            <div class="work-card tall-work-card" data-company="Publicis" data-date="2018" data-employment="contract" data-available="true" data-sales="50">
+              <div class="work-img bg-publicis">
+                <img class="logo-company" src="publicis.webp" alt="Publicis" />
               </div>
               <div class="work-info">
-                <div class="work-title">Merchant Enablement Lead</div>
-                <div class="work-company">Shopify</div>
-                <div class="work-dates">Jun 2021 – Mar 2022</div>
+                <div class="work-title">Digital Project Manager</div>
+                <div class="work-company">Publicis</div>
+                <div class="work-dates">May 2018 – Oct 2018</div>
                 <ul class="work-bullets">
-                  <li>Developed onboarding playbooks for 120+ enterprise merchants</li>
-                  <li>Scaled training programs across Payments, Fulfillment, and Growth</li>
-                  <li>Streamlined merchant workflows to reduce time-to-launch by 35%</li>
+                  <li>Coordinated digital campaign delivery for multiple brand and retail clients across production, media, and UX teams</li>
+                  <li>Managed timelines, scope, and stakeholder communication for interdependent agency and client workstreams</li>
+                  <li>Maintained QA and launch readiness for website and email campaigns, ensuring consistency across final assets</li>
                 </ul>
               </div>
             </div>
 
-            <div class="work-card" data-company="Tina Davies Professional" data-date="2020" data-employment="contract" data-available="true" data-sales="64">
-              <div class="work-img bg-tina">
-                <a href="https://tinadaviesprofessional.com" target="_blank" rel="noreferrer noopener">
-                  <img class="logo-td" src="tina-davies-logo.jpg" alt="Tina Davies Professional" />
-                </a>
+            <div class="work-card tall-work-card" data-company="Hubba" data-date="2017" data-employment="contract" data-available="true" data-sales="45">
+              <div class="work-img bg-hubba">
+                <img class="logo-company" src="hubba-logo.png" alt="Hubba" />
               </div>
               <div class="work-info">
-                <div class="work-title">Growth &amp; Operations Consultant</div>
-                <div class="work-company">Tina Davies Professional</div>
-                <div class="work-dates">Apr 2020 – Dec 2020</div>
+                <div class="work-title">Marketing Specialist</div>
+                <div class="work-company">Hubba</div>
+                <div class="work-dates">Sep 2017 – Jan 2018</div>
                 <ul class="work-bullets">
-                  <li>Built campaign measurement dashboards for retail conversion uplift</li>
-                  <li>Defined customer journey standards for 15 seasonal launches</li>
-                  <li>Coached cross-functional teams on merchandising, UX, and retention</li>
+                  <li>Supported marketing operations, partner outreach, and content promotion for platform growth initiatives</li>
+                  <li>Compiled campaign performance summaries and recommendations for internal stakeholders</li>
+                  <li>Helped coordinate event marketing and digital outreach for buyer and seller audiences</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="work-card tall-work-card" data-company="Art Gallery of Ontario" data-date="2017" data-employment="internship" data-available="true" data-sales="35">
+              <div class="work-img bg-ago">
+                <img class="logo-company" src="ago_new.png" alt="Art Gallery of Ontario" />
+              </div>
+              <div class="work-info">
+                <div class="work-title">Web Content Developer Intern</div>
+                <div class="work-company">Art Gallery of Ontario</div>
+                <div class="work-dates">Jun 2017 – Sep 2017</div>
+                <ul class="work-bullets">
+                  <li>Maintained and published web content for gallery exhibitions, programming, and public events</li>
+                  <li>Worked with digital and communications teams to ensure accessible, polished content across the site</li>
+                  <li>Supported launch preparation for new seasonal campaigns and member-focused initiatives</li>
                 </ul>
               </div>
             </div>
 
             <div class="work-card" data-company="Canada Learning Code" data-date="2016" data-employment="contract" data-available="true" data-sales="40">
               <div class="work-img bg-clc">
-                <a href="https://canadalearningcode.ca" target="_blank" rel="noreferrer noopener">
-                  <img class="logo-clc" src="clc-logo.png" alt="Canada Learning Code" />
-                </a>
+                <img class="logo-clc" src="CLC1.png" alt="Canada Learning Code" />
               </div>
               <div class="work-info">
                 <div class="work-title">Community Programs Lead</div>
